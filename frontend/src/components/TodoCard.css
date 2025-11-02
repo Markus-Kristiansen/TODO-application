@@ -1,0 +1,210 @@
+/* Todo card */
+.todo-card {
+  background-color: rgb(228, 234, 238);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.todo-card:hover {
+  border-color: rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.todo-card.completed {
+  opacity: 0.6;
+  background-color: rgba(228, 234, 238, 0.7);
+}
+
+.todo-card.completed .todo-card-title {
+  text-decoration: line-through;
+  color: rgba(0, 0, 0, 0.4);
+}
+
+.todo-card.overdue {
+  border-left: 4px solid #ef4444;
+}
+
+/* Card header */
+.todo-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.todo-card-checkbox {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.todo-card-checkbox input[type="checkbox"] {
+  margin-top: 0.3rem;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  flex-shrink: 0;
+  accent-color: #646cff;
+}
+
+.todo-card-checkbox input[type="checkbox"]:focus-visible {
+  outline: 2px solid #646cff;
+  outline-offset: 3px;
+}
+
+.todo-card-title {
+  font-size: 1.32rem;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.87);
+  margin: 0;
+  word-break: break-word;
+  cursor: pointer;
+  flex: 1;
+}
+
+/* Card actions */
+.todo-card-actions {
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;
+}
+
+.edit-button,
+.delete-button {
+  background: none;
+  border: none;
+  color: rgba(0, 0, 0, 0.5);
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.edit-button svg {
+  font-size: 1.44rem;
+}
+
+.delete-button svg {
+  font-size: 1.68rem;
+}
+
+.edit-button:hover {
+  color: #646cff;
+  background-color: rgba(100, 108, 255, 0.1);
+}
+
+.edit-button:focus-visible {
+  color: #646cff;
+  background-color: rgba(100, 108, 255, 0.15);
+}
+
+.delete-button:hover {
+  color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+.delete-button:focus-visible {
+  color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.15);
+}
+
+/* Card footer */
+.todo-card-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.todo-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.due-date {
+  font-size: 1.02rem;
+  color: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.due-date svg {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.due-date.overdue-text {
+  color: #ef4444;
+  font-weight: 500;
+}
+
+/* Tags */
+.todo-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.tag {
+  background-color: rgba(100, 108, 255, 0.1);
+  color: #4f46e5;
+  border: 1px solid rgba(100, 108, 255, 0.25);
+  padding: 0.3rem 0.9rem;
+  border-radius: 14px;
+  font-size: 0.96rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.todo-card.completed .tag {
+  background-color: rgba(100, 108, 255, 0.05);
+  color: rgba(79, 70, 229, 0.5);
+  border-color: rgba(100, 108, 255, 0.15);
+}
+
+/* Animations */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.todo-card {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .todo-card {
+    padding: 1.2rem;
+  }
+
+  .todo-card-title {
+    font-size: 1.2rem;
+  }
+}
